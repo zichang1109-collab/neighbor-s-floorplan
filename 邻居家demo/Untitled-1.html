@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同户型设计方案 - 户型选择</title>
+    <style>
+        /* 全局重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti, "Microsoft Yahei", Tahoma, Simsun, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 手机容器模拟 - iPhone X/11/12 尺寸比例 */
+        .mobile-container {
+            width: 375px;
+            height: 812px;
+            background-color: #FFF9F2; /* 暖色调奶油底色 */
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border: 12px solid #333; /* 模拟手机边框 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部刘海模拟 (纯装饰) */
+        .mobile-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background-color: #333;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 100;
+        }
+
+        /* ========== 页面容器 ========== */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page.hidden {
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* ========== 第一页：首页 ========== */
+        .page-home {
+            align-items: center;
+        }
+
+        /* 1. 顶部插图区域 */
+        .header-section {
+            width: 100%;
+            height: 35%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center bottom;
+        }
+
+        .header-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255,249,242,0), #FFF9F2);
+        }
+
+        /* 2. 中部按钮区域 */
+        .action-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 0 32px;
+            gap: 40px;
+        }
+
+        .action-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .annotation-tag {
+            background-color: #FFE4D6;
+            color: #FF6B00;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px 20px 20px 0px;
+            margin-bottom: 8px;
+            align-self: flex-start;
+            margin-left: 10px;
+            box-shadow: 2px 2px 5px rgba(255, 107, 0, 0.1);
+        }
+
+        .main-btn {
+            width: 100%;
+            height: 64px;
+            border-radius: 20px;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(255, 140, 66, 0.15);
+        }
+
+        .main-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF9F5E 0%, #FF8C42 100%);
+            color: #FFFFFF;
+        }
+
+        .btn-secondary {
+            background-color: #FFFFFF;
+            border: 2px solid #FF8C42;
+            color: #FF8C42;
+        }
+
+        /* 3. 底部 Logo 区域 */
+        .footer-section {
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        .brand-logo {
+            height: 40px;
+            width: auto;
+            opacity: 0.9;
+        }
+
+        /* ========== 第二页：选择意向户型 ========== */
+        .page-intent {
+            background-color: #FFF9F2;
+        }
+
+        /* 顶部导航栏 */
+        .nav-bar {
+            height: 88px;
+            padding-top: 44px;
+            display: flex;
+            align-items: center;
+            padding-left: 16px;
+            padding-right: 16px;
+            position: relative;
+        }
+
+        .nav-back-icon {
+            font-size: 24px;
+            color: #333;
+            position: absolute;
+            left: 16px;
+            cursor: pointer;
+            padding: 8px;
+            margin: -8px;
+            transition: opacity 0.2s;
+        }
+
+        .nav-back-icon:hover {
+            opacity: 0.6;
+        }
+
+        .nav-title {
+            flex: 1;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* 意向户型选择卡片 */
+        .intent-selection-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 24px;
+            margin-top: 10px;
+        }
+
+        .intent-card {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .card-status {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* 选中状态 */
+        .intent-card.selected {
+            background-color: #FFF0E5;
+            border: 2px solid #FF8C42;
+            color: #FF8C42;
+            box-shadow: 0 4px 12px rgba(255, 140, 66, 0.15);
+        }
+
+        .intent-card.selected .card-status {
+            color: #FF8C42;
+            font-weight: 500;
+        }
+
+        /* 未选中状态 */
+        .intent-card.unselected {
+            background-color: #F5F5F5;
+            border: 2px solid transparent;
+            color: #999;
+        }
+
+        .intent-card.unselected:hover {
+            background-color: #EDEDED;
+        }
+
+        .intent-card.unselected .card-icon {
+            color: #CCC;
+        }
+
+        /* 内容区域 */
+        .content-section {
+            flex: 1;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 搜索框容器 */
+        .search-bar-container {
+            display: flex;
+            align-items: center;
+            background-color: #F2ECE6;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-bar-container:hover {
+            background-color: #EAE4DE;
+        }
+
+        .city-selector {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            margin-right: 12px;
+            padding-right: 12px;
+            border-right: 1px solid #DDD;
+        }
+
+        .city-arrow {
+            font-size: 12px;
+            margin-left: 4px;
+            color: #666;
+        }
+
+        .search-input-placeholder {
+            font-size: 15px;
+            color: #999;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* 空状态区域 */
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 80px;
+        }
+
+        .empty-image {
+            width: 160px;
+            height: auto;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .empty-text {
+            font-size: 15px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* 空状态插画占位符 */
+        .empty-illustration {
+            width: 160px;
+            height: 120px;
+            background: linear-gradient(135deg, #FFE4D6 0%, #FFF0E5 100%);
+            border-radius: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        /* ========== 第三页：绑定自家户型 ========== */
+        .page-bind {
+            background-color: #FFF9F2;
+        }
+
+        /* 页面大标题 */
+        .page-main-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            padding: 8px 24px 20px;
+        }
+
+        /* 可爱吉祥物插画 */
+        .mascot-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin-bottom: 20px;
+        }
+
+        .mascot-body {
+            width: 100px;
+            height: 90px;
+            background-color: #333;
+            border-radius: 50px 50px 45px 45px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mascot-face {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            background-color: #333;
+            border-radius: 40px 40px 35px 35px;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mascot-eye-left,
+        .mascot-eye-right {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: #FFF9F2;
+            border-radius: 50%;
+            top: 28px;
+        }
+
+        .mascot-eye-left {
+            left: 42px;
+        }
+
+        .mascot-eye-right {
+            right: 42px;
+        }
+
+        .mascot-eye-left::after,
+        .mascot-eye-right::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #333;
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+        }
+
+        .mascot-blush-left,
+        .mascot-blush-right {
+            position: absolute;
+            width: 14px;
+            height: 8px;
+            background-color: #FFB5A0;
+            border-radius: 50%;
+            top: 48px;
+            opacity: 0.7;
+        }
+
+        .mascot-blush-left {
+            left: 32px;
+        }
+
+        .mascot-blush-right {
+            right: 32px;
+        }
+
+        /* 小纸张动画 */
+        .mascot-paper {
+            position: absolute;
+            width: 35px;
+            height: 45px;
+            background-color: #FFF;
+            border-radius: 4px;
+            right: 8px;
+            top: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transform: rotate(15deg);
+        }
+
+        .mascot-paper::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 3px;
+            background-color: #DDD;
+            top: 10px;
+            left: 8px;
+            border-radius: 2px;
+        }
+
+        .mascot-paper::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 3px;
+            background-color: #DDD;
+            top: 18px;
+            left: 8px;
+            border-radius: 2px;
+        }
+
+        /* 问号气泡 */
+        .mascot-question {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 20px;
+            color: #999;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* 小树叶装饰 */
+        .mascot-leaf {
+            position: absolute;
+            left: 15px;
+            top: 35px;
+            width: 20px;
+            height: 12px;
+            border: 2px solid #8BC34A;
+            border-radius: 50% 0 50% 0;
+            transform: rotate(-30deg);
+        }
+
+        .mascot-leaf::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 2px;
+            background-color: #8BC34A;
+            top: 3px;
+            left: 4px;
+            transform: rotate(30deg);
+        }
+
+        /* ========== 搜索结果页样式 ========== */
+        .page-results {
+            background-color: #FFFFFF;
+        }
+
+        /* 带清除按钮的搜索框 */
+        .search-bar-filled {
+            display: flex;
+            align-items: center;
+            background-color: #F5F5F5;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 0 20px 16px;
+        }
+
+        .search-bar-filled .city-selector {
+            border-right: 1px solid #DDD;
+        }
+
+        .search-bar-filled .search-text {
+            flex: 1;
+            font-size: 15px;
+            color: #333;
+            margin-left: 0;
+        }
+
+        .search-clear-btn {
+            width: 20px;
+            height: 20px;
+            background-color: #CCC;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            color: #FFF;
+            transition: background-color 0.2s;
+        }
+
+        .search-clear-btn:hover {
+            background-color: #999;
+        }
+
+        /* 筛选标签行 */
+        .filter-tabs {
+            display: flex;
+            padding: 0 20px 16px;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1.5px solid #E5E5E5;
+            background-color: #FFF;
+            color: #666;
+        }
+
+        .filter-tab.active {
+            background-color: #333;
+            color: #FFF;
+            border-color: #333;
+        }
+
+        .filter-tab:not(.active):hover {
+            border-color: #999;
+        }
+
+        /* 户型图网格 */
+        .floorplan-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 20px;
+            overflow-y: auto;
+            padding-bottom: 90px;
+        }
+
+        .floorplan-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .floorplan-image-wrapper {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            border: 2px solid #F0F0F0;
+            overflow: hidden;
+            background-color: #FAFAFA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .floorplan-card.selected .floorplan-image-wrapper {
+            border-color: #333;
+            border-width: 3px;
+        }
+
+        /* 户型图图片 */
+        .floorplan-image-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFF;
+            overflow: hidden;
+        }
+
+        .floorplan-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .floorplan-info {
+            padding: 8px 4px;
+        }
+
+        .floorplan-info-text {
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* 底部确定按钮 */
+        .bottom-confirm-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 20px 30px;
+            background-color: #FFF;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            height: 52px;
+            background-color: #333;
+            color: #FFF;
+            border: none;
+            border-radius: 26px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .confirm-btn:hover {
+            background-color: #444;
+        }
+
+        .confirm-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 意向户型结果页 - 小型卡片 */
+        .intent-selection-row-compact {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background-color: #FFF9F2;
+        }
+
+        .intent-card-compact {
+            width: 100px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .intent-card-compact .card-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .intent-card-compact .card-title {
+            font-size: 12px;
+        }
+
+        .intent-card-compact.selected {
+            background-color: #FFF0E5;
+            border: 2px solid #FF8C42;
+            color: #FF8C42;
+        }
+
+        .intent-card-compact.unselected {
+            background-color: #F5F5F5;
+            border: 2px solid transparent;
+            color: #999;
+        }
+
+        /* 结果页标题区域 */
+        .results-header {
+            background-color: #FFF;
+            padding-top: 0;
+        }
+
+        .results-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            padding: 8px 20px 16px;
+        }
+
+        /* ========== 户型确认页样式 ========== */
+        .page-confirm {
+            background-color: #FFF9F2;
+        }
+
+        .confirm-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            padding: 20px 24px 24px;
+            text-align: center;
+        }
+
+        /* 单户型展示区域 */
+        .single-floorplan-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 24px;
+            padding-bottom: 100px;
+        }
+
+        .confirm-floorplan-card {
+            width: 100%;
+            max-width: 280px;
+            background-color: #FFF;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        .confirm-floorplan-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #FFF;
+            border-radius: 12px;
+            border: 1px solid #F0F0F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .confirm-floorplan-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .confirm-floorplan-desc {
+            text-align: center;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* 多户型轮播区域 */
+        .carousel-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding-bottom: 100px;
+        }
+
+        .carousel-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s ease;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+        }
+
+        /* 轮播指示器 */
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px 0;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #DDD;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .carousel-dot.active {
+            background-color: #FF8C42;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* 滑动提示 */
+        .swipe-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .swipe-hint-icon {
+            display: flex;
+            align-items: center;
+            animation: swipeHint 1.5s ease-in-out infinite;
+        }
+
+        @keyframes swipeHint {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-8px); }
+        }
+
+        /* 底部领取按钮 */
+        .bottom-get-design-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 24px 30px;
+            background: linear-gradient(to top, #FFF9F2, rgba(255,249,242,0.95));
+        }
+
+        .get-design-btn {
+            width: 100%;
+            height: 56px;
+            background: linear-gradient(135deg, #FF9F5E 0%, #FF8C42 100%);
+            color: #FFF;
+            border: none;
+            border-radius: 28px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(255, 140, 66, 0.3);
+        }
+
+        .get-design-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 140, 66, 0.4);
+        }
+
+        .get-design-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 户型编号标签 */
+        .floorplan-number-tag {
+            background-color: #FF8C42;
+            color: #FFF;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        /* ========== 设计对比展示页 ========== */
+        .page-design-compare {
+            background-color: #F5F5F5;
+        }
+
+        .design-compare-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        /* 顶部户型展示区 */
+        .your-floorplan-section {
+            background-color: #FFF;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .mini-floorplan-carousel {
+            position: relative;
+        }
+
+        .mini-carousel-track {
+            display: flex;
+            transition: transform 0.3s ease;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .mini-carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mini-floorplan-item {
+            min-width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            background-color: #FAFAFA;
+            border-radius: 12px;
+        }
+
+        .mini-floorplan-image {
+            width: 80px;
+            height: 80px;
+            background: #FFF;
+            border-radius: 8px;
+            border: 1px solid #EEE;
+            overflow: hidden;
+        }
+
+        .mini-floorplan-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mini-rooms {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mini-room {
+            width: 18px;
+            height: 14px;
+            background-color: #FFE4C4;
+            border: 1px solid #E8C9A8;
+            border-radius: 2px;
+        }
+
+        .mini-room.living {
+            width: 24px;
+            height: 18px;
+            background-color: #FFD9B3;
+        }
+
+        .mini-room.bathroom {
+            width: 12px;
+            height: 12px;
+            background-color: #D4E8FF;
+            border-color: #B8D4F0;
+        }
+
+        .mini-floorplan-info {
+            flex: 1;
+        }
+
+        .mini-floorplan-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .mini-floorplan-detail {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .mini-floorplan-tag {
+            background-color: #FF8C42;
+            color: #FFF;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+
+        /* 小型指示点 */
+        .mini-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .mini-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #DDD;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mini-dot.active {
+            background-color: #FF8C42;
+            width: 16px;
+            border-radius: 3px;
+        }
+
+        /* 设计方案模块（紧凑版） */
+        .design-schemes-section {
+            background-color: #FFF;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+        }
+
+        .design-schemes-section .section-title {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .scheme-carousel {
+            position: relative;
+        }
+
+        .scheme-track {
+            display: flex;
+            transition: transform 0.3s ease;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .scheme-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scheme-slide {
+            min-width: 100%;
+            scroll-snap-align: start;
+        }
+
+        .scheme-card {
+            background-color: #FAFAFA;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .scheme-image {
+            width: 100%;
+            aspect-ratio: 5/4;
+            background: #FFF;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .scheme-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .scheme-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: #FF8C42;
+            color: #FFF;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        /* 设计图占位符 */
+        .scheme-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scheme-rooms-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding: 20px;
+        }
+
+        .scheme-room {
+            height: 40px;
+            background-color: rgba(255, 200, 150, 0.5);
+            border: 2px solid #E8C9A8;
+            border-radius: 4px;
+        }
+
+        .scheme-room.large {
+            grid-column: span 2;
+            height: 50px;
+            background-color: rgba(255, 180, 120, 0.5);
+        }
+
+        .scheme-room.small {
+            height: 30px;
+            background-color: rgba(180, 220, 255, 0.5);
+            border-color: #B8D4F0;
+        }
+
+        /* 设计点讲解（紧凑版） */
+        .design-points {
+            padding: 8px 10px;
+        }
+
+        .design-point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            padding: 5px 0;
+            border-bottom: 1px solid #F5F5F5;
+        }
+
+        .design-point-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .point-bullet {
+            width: 4px;
+            height: 4px;
+            background-color: #FF8C42;
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .point-text {
+            font-size: 12px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .point-highlight {
+            color: #FF8C42;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* 方案指示器（紧凑版） */
+        .scheme-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 0 4px;
+        }
+
+        .scheme-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #DDD;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .scheme-dot.active {
+            background-color: #FF8C42;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* 底部定制按钮（紧凑版） */
+        .bottom-custom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 16px 24px;
+            background: linear-gradient(to top, #F5F5F5, rgba(245,245,245,0.95));
+        }
+
+        .custom-design-btn {
+            width: 100%;
+            height: 46px;
+            background: linear-gradient(135deg, #FF9F5E 0%, #FF8C42 100%);
+            color: #FFF;
+            border: none;
+            border-radius: 23px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 16px rgba(255, 140, 66, 0.3);
+        }
+
+        .custom-design-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 140, 66, 0.4);
+        }
+
+        .custom-design-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 滑动提示小型版（紧凑） */
+        .swipe-hint-mini {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 3px;
+            color: #BBB;
+            font-size: 10px;
+            margin-bottom: 8px;
+        }
+
+        /* 设计对比页 - 意向户型选择（大图+标签切换） */
+        .design-intent-selector {
+            background-color: #FFF;
+            padding: 10px 12px 8px;
+            margin-bottom: 6px;
+        }
+
+        /* 顶部标签切换 */
+        .intent-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .intent-tab {
+            flex: 1;
+            padding: 6px 8px;
+            background-color: #F5F5F5;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1.5px solid transparent;
+        }
+
+        .intent-tab.active {
+            background-color: #FFF5EE;
+            color: #FF8C42;
+            font-weight: 600;
+            border-color: #FF8C42;
+        }
+
+        .intent-tab-name {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .intent-tab-area {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        /* 大图展示区 */
+        .intent-image-display {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #FAFAFA;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #EEE;
+        }
+
+        .intent-image-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intent-image-slide.active {
+            opacity: 1;
+        }
+
+        .intent-image-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .intent-image-label {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(255, 140, 66, 0.95);
+            color: #FFF;
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        /* 保留旧的样式用于其他地方 */
+        .design-intent-card .card-name {
+            font-size: 12px;
+            color: #333;
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .design-intent-card .card-area {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        /* 设计方案区域默认隐藏 */
+        .design-schemes-section.hidden-section {
+            display: none;
+        }
+
+        /* ========== 弹窗提示 ========== */
+        .toast-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .toast-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .toast-box {
+            background-color: #FFF;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .toast-overlay.show .toast-box {
+            transform: scale(1);
+        }
+
+        .toast-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FF9F5E 0%, #FF8C42 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .toast-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #FFF;
+        }
+
+        .toast-message {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* ========== 加载弹窗 ========== */
+        .loading-toast .toast-box {
+            padding: 28px 24px;
+        }
+
+        .loading-horse {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-horse img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* 如果没有gif，使用CSS动画马 */
+        .horse-animation {
+            font-size: 48px;
+            animation: horseRun 0.5s steps(2) infinite;
+        }
+
+        @keyframes horseRun {
+            0% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            100% { transform: translateX(-5px); }
+        }
+
+        .loading-text {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* ========== 分享按钮 ========== */
+        .nav-share-wrapper {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-share-btn {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 140, 66, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-share-wrapper:active .nav-share-btn {
+            background-color: rgba(255, 140, 66, 0.25);
+        }
+
+        .nav-share-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: #FF8C42;
+        }
+
+        .nav-share-text {
+            font-size: 9px;
+            color: #FF8C42;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="mobile-notch"></div>
+
+        <!-- 弹窗提示 -->
+        <div class="toast-overlay" id="toastOverlay">
+            <div class="toast-box">
+                <div class="toast-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                <div class="toast-message">稍后装修顾问将电话联系您</div>
+            </div>
+        </div>
+
+        <!-- 分享弹窗提示 -->
+        <div class="toast-overlay" id="shareToast">
+            <div class="toast-box">
+                <div class="toast-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                </div>
+                <div class="toast-message">正在唤起微信分享...</div>
+            </div>
+        </div>
+
+        <!-- 加载中弹窗 -->
+        <div class="toast-overlay loading-toast" id="loadingToast">
+            <div class="toast-box">
+                <div class="loading-horse">
+                    <div class="horse-animation">🐴</div>
+                </div>
+                <div class="loading-text">快马加鞭搜索中<br>完成后第一时间通知你~</div>
+            </div>
+        </div>
+
+        <!-- 第一页：首页 -->
+        <div class="page page-home active" id="page-home">
+            <div class="header-section">
+                <img src="2.png" alt="装修灵感插画" class="header-image">
+                <div class="header-overlay"></div>
+            </div>
+
+            <div class="action-section">
+                <div class="action-group">
+                    <div class="annotation-tag">已买房</div>
+                    <button class="main-btn btn-primary" onclick="showPage('bind')">
+                        绑定自家户型
+                    </button>
+                </div>
+
+                <div class="action-group">
+                    <div class="annotation-tag">看房中</div>
+                    <button class="main-btn btn-secondary" onclick="showPage('intent')">
+                        选择多个意向户型
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <img src="1.png" alt="贝壳被窝Logo" class="brand-logo">
+            </div>
+        </div>
+
+        <!-- 第二页：选择意向户型 -->
+        <div class="page page-intent hidden" id="page-intent">
+            <div class="nav-bar">
+                <div class="nav-back-icon" onclick="showPage('home')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+                <div class="nav-title">选择意向户型</div>
+            </div>
+
+            <div class="intent-selection-row">
+                <div class="intent-card selected" onclick="selectCard(this)">
+                    <div class="card-icon">🏠</div>
+                    <div class="card-title">意向户型1</div>
+                    <div class="card-status">选择中...</div>
+                </div>
+                
+                <div class="intent-card unselected" onclick="selectCard(this)">
+                    <div class="card-icon" style="font-size: 28px; font-weight: 300;">+</div>
+                    <div class="card-title">意向户型2</div>
+                    <div class="card-status">待添加</div>
+                </div>
+
+                <div class="intent-card unselected" onclick="selectCard(this)">
+                    <div class="card-icon" style="font-size: 28px; font-weight: 300;">+</div>
+                    <div class="card-title">意向户型3</div>
+                    <div class="card-status">待添加</div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="search-bar-container" onclick="showPage('intent-results')">
+                    <div class="city-selector">
+                        北京 <span class="city-arrow">▼</span>
+                    </div>
+                    <div class="search-input-placeholder">
+                        <span class="search-icon">🔍</span>
+                        请输入小区名称
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-illustration">🏘️</div>
+                    <div class="empty-text">搜索小区，快速获取户型</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第三页：绑定自家户型 -->
+        <div class="page page-bind hidden" id="page-bind">
+            <div class="nav-bar">
+                <div class="nav-back-icon" onclick="showPage('home')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+            </div>
+
+            <div class="page-main-title">选择户型图</div>
+
+            <div class="content-section">
+                <div class="search-bar-container" onclick="showPage('bind-results')">
+                    <div class="city-selector">
+                        北京 <span class="city-arrow">▼</span>
+                    </div>
+                    <div class="search-input-placeholder">
+                        <span class="search-icon">🔍</span>
+                        请输入小区名称
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <!-- 可爱吉祥物 -->
+                    <div class="mascot-container">
+                        <div class="mascot-question">?</div>
+                        <div class="mascot-leaf"></div>
+                        <div class="mascot-paper"></div>
+                        <div class="mascot-face"></div>
+                        <div class="mascot-body"></div>
+                        <div class="mascot-eye-left"></div>
+                        <div class="mascot-eye-right"></div>
+                        <div class="mascot-blush-left"></div>
+                        <div class="mascot-blush-right"></div>
+                    </div>
+                    <div class="empty-text">搜索小区，快速获取户型</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第四页：绑定户型 - 搜索结果 -->
+        <div class="page page-results hidden" id="page-bind-results">
+            <div class="nav-bar results-header">
+                <div class="nav-back-icon" onclick="showPage('bind')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+            </div>
+
+            <div class="results-title">选择户型图</div>
+
+            <div class="search-bar-filled">
+                <div class="city-selector">
+                    北京 <span class="city-arrow">▼</span>
+                </div>
+                <div class="search-text">首开国风美唐二期</div>
+                <div class="search-clear-btn" onclick="showPage('bind')">✕</div>
+            </div>
+
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="setActiveFilter(this)">全部</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">一室</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">二室</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">三室</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">四室及以上</div>
+            </div>
+
+            <div class="floorplan-grid">
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">1室1厅  61.89m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  75.37m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  76.22m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card selected" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  80.40m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  81.78m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  84.00m²</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-confirm-bar">
+                <button class="confirm-btn" onclick="showPage('bind-confirm')">确定</button>
+            </div>
+        </div>
+
+        <!-- 第五页：意向户型 - 搜索结果 -->
+        <div class="page page-results hidden" id="page-intent-results">
+            <div class="nav-bar results-header" style="background-color: #FFF9F2;">
+                <div class="nav-back-icon" onclick="showPage('intent')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+                <div class="nav-title">选择意向户型</div>
+            </div>
+
+            <!-- 保留三个意向户型组件框 -->
+            <div class="intent-selection-row-compact">
+                <div class="intent-card-compact selected" onclick="selectIntentCard(this)">
+                    <div class="card-icon">🏠</div>
+                    <div class="card-title">意向户型1</div>
+                </div>
+                
+                <div class="intent-card-compact unselected" onclick="selectIntentCard(this)">
+                    <div class="card-icon" style="font-size: 20px;">+</div>
+                    <div class="card-title">意向户型2</div>
+                </div>
+
+                <div class="intent-card-compact unselected" onclick="selectIntentCard(this)">
+                    <div class="card-icon" style="font-size: 20px;">+</div>
+                    <div class="card-title">意向户型3</div>
+                </div>
+            </div>
+
+            <div class="search-bar-filled" style="margin-top: 12px;">
+                <div class="city-selector">
+                    北京 <span class="city-arrow">▼</span>
+                </div>
+                <div class="search-text">首开国风美唐二期</div>
+                <div class="search-clear-btn" onclick="showPage('intent')">✕</div>
+            </div>
+
+            <div class="filter-tabs">
+                <div class="filter-tab active" onclick="setActiveFilter(this)">全部</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">一室</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">二室</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">三室</div>
+                <div class="filter-tab" onclick="setActiveFilter(this)">四室及以上</div>
+            </div>
+
+            <div class="floorplan-grid">
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">1室1厅  61.89m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  75.37m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card selected" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  76.22m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  80.40m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  81.78m²</div>
+                    </div>
+                </div>
+
+                <div class="floorplan-card" onclick="selectFloorplan(this)">
+                    <div class="floorplan-image-wrapper">
+                        <div class="floorplan-image-container">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                    </div>
+                    <div class="floorplan-info">
+                        <div class="floorplan-info-text">2室1厅  84.00m²</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-confirm-bar">
+                <button class="confirm-btn" onclick="showPage('intent-confirm')">确定</button>
+            </div>
+        </div>
+
+        <!-- 第六页：绑定户型 - 确认页 -->
+        <div class="page page-confirm hidden" id="page-bind-confirm">
+            <div class="nav-bar">
+                <div class="nav-back-icon" onclick="showPage('bind-results')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+            </div>
+
+            <div class="confirm-title">您的户型：</div>
+
+            <div class="single-floorplan-display">
+                <div class="confirm-floorplan-card">
+                    <div class="confirm-floorplan-image">
+                        <img src="3.png" alt="户型图">
+                    </div>
+                    <div class="confirm-floorplan-desc">
+                        首开国风美唐二期<br>2室1厅  80.40m²
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-get-design-bar">
+                <button class="get-design-btn" onclick="showLoadingAndNavigate('design-single')">领取同户型设计图</button>
+            </div>
+        </div>
+
+        <!-- 第七页：意向户型 - 确认页（多户型轮播） -->
+        <div class="page page-confirm hidden" id="page-intent-confirm">
+            <div class="nav-bar">
+                <div class="nav-back-icon" onclick="showPage('intent-results')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+            </div>
+
+            <div class="confirm-title">您的户型：</div>
+
+            <div class="carousel-container">
+                <div class="swipe-hint">
+                    <span class="swipe-hint-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </span>
+                    <span>左右滑动查看更多</span>
+                    <span class="swipe-hint-icon" style="transform: scaleX(-1);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="carousel-wrapper" id="carouselWrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- 意向户型 1 -->
+                        <div class="carousel-slide">
+                            <div class="floorplan-number-tag">意向户型 1</div>
+                            <div class="confirm-floorplan-card">
+                                <div class="confirm-floorplan-image">
+                                    <img src="3.png" alt="户型图">
+                                </div>
+                                <div class="confirm-floorplan-desc">
+                                    首开国风美唐二期<br>2室1厅  76.22m²
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 意向户型 2 -->
+                        <div class="carousel-slide">
+                            <div class="floorplan-number-tag">意向户型 2</div>
+                            <div class="confirm-floorplan-card">
+                                <div class="confirm-floorplan-image">
+                                    <img src="3.png" alt="户型图">
+                                </div>
+                                <div class="confirm-floorplan-desc">
+                                    万科翡翠公园<br>1室1厅  58.50m²
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 意向户型 3 -->
+                        <div class="carousel-slide">
+                            <div class="floorplan-number-tag">意向户型 3</div>
+                            <div class="confirm-floorplan-card">
+                                <div class="confirm-floorplan-image">
+                                    <img src="3.png" alt="户型图">
+                                </div>
+                                <div class="confirm-floorplan-desc">
+                                    中海寰宇天下<br>3室2厅  120.80m²
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-indicators">
+                    <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+                    <div class="carousel-dot" onclick="goToSlide(1)"></div>
+                    <div class="carousel-dot" onclick="goToSlide(2)"></div>
+                </div>
+            </div>
+
+            <div class="bottom-get-design-bar">
+                <button class="get-design-btn" onclick="showLoadingAndNavigate('design-multi')">领取同户型设计图</button>
+            </div>
+        </div>
+
+        <!-- 第八页：设计对比展示（单户型） -->
+        <div class="page page-design-compare hidden" id="page-design-single">
+            <div class="nav-bar" style="background-color: #F5F5F5;">
+                <div class="nav-back-icon" onclick="showPage('bind-confirm')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+                <div class="nav-share-wrapper" onclick="shareToWechat()">
+                    <div class="nav-share-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                    </div>
+                    <div class="nav-share-text">分享给家人</div>
+                </div>
+            </div>
+
+            <div class="design-compare-scroll">
+                <!-- 您的户型区域 -->
+                <div class="your-floorplan-section">
+                    <div class="section-title">您的户型：</div>
+                    <div class="mini-floorplan-item">
+                        <div class="mini-floorplan-image">
+                            <img src="3.png" alt="户型图">
+                        </div>
+                        <div class="mini-floorplan-info">
+                            <div class="mini-floorplan-name">首开国风美唐二期</div>
+                            <div class="mini-floorplan-detail">2室1厅  80.40m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计方案区域 -->
+                <div class="design-schemes-section">
+                    <div class="section-title">为您匹配的设计方案</div>
+                    <div class="swipe-hint-mini">
+                        <span>左右滑动</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </div>
+
+                    <div class="scheme-carousel">
+                        <div class="scheme-track" id="schemeTrack1">
+                            <!-- 方案1 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案一</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">2居改3居</span>，大幅提升居住私密性与空间利用率，让家人各有专属休憩空间。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">卫生间面积扩大1㎡</span>，洗漱、如厕可同时进行，满足全家早晚高峰的使用需求。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案2 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案二</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">开放式厨房设计</span>，打通厨房与客厅，增加空间通透感，让烹饪也能与家人互动。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">主卧增设步入式衣帽间</span>，合理利用飘窗空间，收纳能力提升50%。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案3 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案三</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">玄关增加鞋柜+换鞋凳</span>，回家即刻享受便捷收纳，保持室内整洁有序。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">阳台改造为休闲区</span>，增设吧台与绿植角，打造城市中的小型花园。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scheme-indicators">
+                            <div class="scheme-dot active" onclick="goToScheme(0, 'schemeTrack1')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(1, 'schemeTrack1')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(2, 'schemeTrack1')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-custom-bar">
+                <button class="custom-design-btn" onclick="showToast()">免费领取设计师定制方案</button>
+            </div>
+        </div>
+
+        <!-- 第九页：设计对比展示（多户型） -->
+        <div class="page page-design-compare hidden" id="page-design-multi">
+            <div class="nav-bar" style="background-color: #F5F5F5;">
+                <div class="nav-back-icon" onclick="showPage('intent-confirm')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+                <div class="nav-share-wrapper" onclick="shareToWechat()">
+                    <div class="nav-share-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                    </div>
+                    <div class="nav-share-text">分享给家人</div>
+                </div>
+            </div>
+
+            <div class="design-compare-scroll">
+                <!-- 意向户型选择（标签切换+大图） -->
+                <div class="design-intent-selector">
+                    <!-- 顶部标签切换 -->
+                    <div class="intent-tabs">
+                        <div class="intent-tab active" onclick="switchIntentTab(0)" data-index="0">
+                            <div class="intent-tab-name">首开国风美唐</div>
+                            <div class="intent-tab-area">2室1厅 76m²</div>
+                        </div>
+                        <div class="intent-tab" onclick="switchIntentTab(1)" data-index="1">
+                            <div class="intent-tab-name">万科翡翠公园</div>
+                            <div class="intent-tab-area">1室1厅 58m²</div>
+                        </div>
+                        <div class="intent-tab" onclick="switchIntentTab(2)" data-index="2">
+                            <div class="intent-tab-name">中海寰宇天下</div>
+                            <div class="intent-tab-area">3室2厅 120m²</div>
+                        </div>
+                    </div>
+
+                    <!-- 大图展示区 -->
+                    <div class="intent-image-display">
+                        <div class="intent-image-slide active" data-index="0">
+                            <img src="3.png" alt="户型图">
+                            <div class="intent-image-label">原始户型图</div>
+                        </div>
+                        <div class="intent-image-slide" data-index="1">
+                            <img src="3.png" alt="户型图">
+                            <div class="intent-image-label">原始户型图</div>
+                        </div>
+                        <div class="intent-image-slide" data-index="2">
+                            <img src="3.png" alt="户型图">
+                            <div class="intent-image-label">原始户型图</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计方案区域 - 户型1 (默认显示) -->
+                <div class="design-schemes-section" id="designSection1" data-intent="0">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <div class="section-title" style="margin-bottom: 0;">设计方案</div>
+                        <div class="swipe-hint-mini" style="margin-bottom: 0;">
+                            <span>滑动查看</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="scheme-carousel">
+                        <div class="scheme-track" id="schemeTrack2">
+                            <!-- 方案1 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案一</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">2居改3居</span>，大幅提升居住私密性与空间利用率，让家人各有专属休憩空间。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">卫生间面积扩大1㎡</span>，洗漱、如厕可同时进行，满足全家早晚高峰的使用需求。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案2 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案二</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">开放式厨房设计</span>，打通厨房与客厅，增加空间通透感。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">主卧增设步入式衣帽间</span>，收纳能力提升50%。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案3 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案三</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">玄关增加鞋柜+换鞋凳</span>，保持室内整洁有序。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">阳台改造为休闲区</span>，打造城市中的小型花园。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scheme-indicators" id="schemeIndicators2">
+                            <div class="scheme-dot active" onclick="goToScheme(0, 'schemeTrack2', 'schemeIndicators2')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(1, 'schemeTrack2', 'schemeIndicators2')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(2, 'schemeTrack2', 'schemeIndicators2')"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计方案区域 - 户型2 (默认隐藏) -->
+                <div class="design-schemes-section hidden-section" id="designSection2" data-intent="1">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <div class="section-title" style="margin-bottom: 0;">设计方案</div>
+                        <div class="swipe-hint-mini" style="margin-bottom: 0;">
+                            <span>滑动查看</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="scheme-carousel">
+                        <div class="scheme-track" id="schemeTrack3">
+                            <!-- 方案1 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案一</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">小户型极致利用</span>，榻榻米设计兼具休息与储物功能。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">折叠餐桌设计</span>，用餐与办公一桌多用。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案2 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案二</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">loft风格设计</span>，挑高空间增加二层休息区。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">嵌入式收纳系统</span>，让小空间也能井井有条。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案3 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案三</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">简约北欧风</span>，大面积留白营造呼吸感。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">智能家居系统</span>，一键控制灯光与窗帘。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scheme-indicators" id="schemeIndicators3">
+                            <div class="scheme-dot active" onclick="goToScheme(0, 'schemeTrack3', 'schemeIndicators3')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(1, 'schemeTrack3', 'schemeIndicators3')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(2, 'schemeTrack3', 'schemeIndicators3')"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计方案区域 - 户型3 (默认隐藏) -->
+                <div class="design-schemes-section hidden-section" id="designSection3" data-intent="2">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <div class="section-title" style="margin-bottom: 0;">设计方案</div>
+                        <div class="swipe-hint-mini" style="margin-bottom: 0;">
+                            <span>滑动查看</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="scheme-carousel">
+                        <div class="scheme-track" id="schemeTrack4">
+                            <!-- 方案1 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案一</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">独立书房设计</span>，在家也能高效办公学习。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">双卫生间干湿分离</span>，家人使用互不干扰。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案2 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案二</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">超大客厅设计</span>，家庭聚会、亲子互动空间充足。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">中西双厨房</span>，满足不同烹饪习惯。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 方案3 -->
+                            <div class="scheme-slide">
+                                <div class="scheme-card">
+                                    <div class="scheme-image">
+                                        <div class="scheme-tag">方案三</div>
+                                        <img src="4.png" alt="设计方案">
+                                    </div>
+                                    <div class="design-points">
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">主卧套房设计</span>，独立卫浴+衣帽间，尊享私密空间。</div>
+                                        </div>
+                                        <div class="design-point-item">
+                                            <div class="point-bullet"></div>
+                                            <div class="point-text"><span class="point-highlight">全屋定制柜体</span>，收纳空间最大化利用。</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="scheme-indicators" id="schemeIndicators4">
+                            <div class="scheme-dot active" onclick="goToScheme(0, 'schemeTrack4', 'schemeIndicators4')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(1, 'schemeTrack4', 'schemeIndicators4')"></div>
+                            <div class="scheme-dot" onclick="goToScheme(2, 'schemeTrack4', 'schemeIndicators4')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-custom-bar">
+                <button class="custom-design-btn" onclick="showToast()">免费领取设计师定制方案</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 页面切换功能
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                page.classList.add('hidden');
+            });
+            
+            const targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('active');
+            }
+        }
+
+        // 选择意向户型卡片
+        function selectCard(card) {
+            const cards = document.querySelectorAll('.intent-card');
+            cards.forEach(c => {
+                c.classList.remove('selected');
+                c.classList.add('unselected');
+                const icon = c.querySelector('.card-icon');
+                const status = c.querySelector('.card-status');
+                if (!c.dataset.hasContent) {
+                    icon.textContent = '+';
+                    icon.style.fontSize = '28px';
+                    icon.style.fontWeight = '300';
+                }
+                status.textContent = '待添加';
+            });
+            
+            card.classList.remove('unselected');
+            card.classList.add('selected');
+            const icon = card.querySelector('.card-icon');
+            const status = card.querySelector('.card-status');
+            icon.textContent = '🏠';
+            icon.style.fontSize = '32px';
+            icon.style.fontWeight = 'normal';
+            status.textContent = '选择中...';
+        }
+
+        // 设置筛选标签激活状态
+        function setActiveFilter(tab) {
+            const parent = tab.parentElement;
+            parent.querySelectorAll('.filter-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            tab.classList.add('active');
+        }
+
+        // 选择户型图卡片
+        function selectFloorplan(card) {
+            const grid = card.closest('.floorplan-grid');
+            grid.querySelectorAll('.floorplan-card').forEach(c => {
+                c.classList.remove('selected');
+            });
+            card.classList.add('selected');
+        }
+
+        // 切换设计对比页的意向户型
+        function switchDesignIntent(index) {
+            // 显示对应的设计方案区域
+            const sections = document.querySelectorAll('#page-design-multi .design-schemes-section');
+            sections.forEach(section => {
+                const sectionIndex = parseInt(section.dataset.intent);
+                if (sectionIndex === index) {
+                    section.classList.remove('hidden-section');
+                } else {
+                    section.classList.add('hidden-section');
+                }
+            });
+        }
+
+        // ========== 意向户型标签切换功能 ==========
+        function switchIntentTab(index) {
+            // 更新标签状态
+            const tabs = document.querySelectorAll('.intent-tab');
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // 切换图片显示
+            const slides = document.querySelectorAll('.intent-image-slide');
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // 同步切换设计方案
+            switchDesignIntent(index);
+        }
+
+        // ========== 意向户型轮播功能（旧版保留） ==========
+        let intentSlideIndex = 0;
+
+        function goToIntentSlide(index) {
+            intentSlideIndex = index;
+            const track = document.getElementById('intentCarouselTrack');
+            if (track) {
+                track.style.transform = `translateX(-${index * 100}%)`;
+            }
+            // 更新指示点
+            const dots = document.querySelectorAll('.intent-carousel-dot');
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            // 同步切换设计方案
+            switchDesignIntent(index);
+        }
+
+        // 意向户型结果页 - 选择意向卡片
+        function selectIntentCard(card) {
+            const row = card.closest('.intent-selection-row-compact');
+            row.querySelectorAll('.intent-card-compact').forEach(c => {
+                c.classList.remove('selected');
+                c.classList.add('unselected');
+                const icon = c.querySelector('.card-icon');
+                icon.textContent = '+';
+                icon.style.fontSize = '20px';
+            });
+            
+            card.classList.remove('unselected');
+            card.classList.add('selected');
+            const icon = card.querySelector('.card-icon');
+            icon.textContent = '🏠';
+            icon.style.fontSize = '22px';
+        }
+
+        // ========== 轮播功能 ==========
+        let currentSlide = 0;
+        const totalSlides = 3;
+        let startX = 0;
+        let isDragging = false;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            const track = document.getElementById('carouselTrack');
+            if (track) {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        // 触摸滑动支持
+        document.addEventListener('DOMContentLoaded', function() {
+            const wrapper = document.getElementById('carouselWrapper');
+            if (!wrapper) return;
+
+            wrapper.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+                isDragging = true;
+            });
+
+            wrapper.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+            }, { passive: false });
+
+            wrapper.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                const endX = e.changedTouches[0].clientX;
+                const diffX = startX - endX;
+                
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+                isDragging = false;
+            });
+
+            // 鼠标拖拽支持（桌面端测试用）
+            wrapper.addEventListener('mousedown', (e) => {
+                startX = e.clientX;
+                isDragging = true;
+                wrapper.style.cursor = 'grabbing';
+            });
+
+            wrapper.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+            });
+
+            wrapper.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                const endX = e.clientX;
+                const diffX = startX - endX;
+                
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+                isDragging = false;
+                wrapper.style.cursor = 'grab';
+            });
+
+            wrapper.addEventListener('mouseleave', () => {
+                isDragging = false;
+                wrapper.style.cursor = 'grab';
+            });
+
+            wrapper.style.cursor = 'grab';
+        });
+
+        // ========== 设计方案轮播功能 ==========
+        function goToScheme(index, trackId, indicatorId) {
+            const track = document.getElementById(trackId);
+            if (track) {
+                const slideWidth = track.parentElement.offsetWidth;
+                track.style.transform = `translateX(-${index * slideWidth}px)`;
+            }
+            
+            // 更新指示点
+            const indicatorContainer = indicatorId ? document.getElementById(indicatorId) : track.parentElement.querySelector('.scheme-indicators');
+            if (indicatorContainer) {
+                indicatorContainer.querySelectorAll('.scheme-dot').forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // 小型户型轮播功能
+        let miniSlideIndex = 0;
+        function goToMiniSlide(index) {
+            miniSlideIndex = index;
+            const track = document.getElementById('miniCarouselTrack');
+            if (track) {
+                const items = track.querySelectorAll('.mini-floorplan-item');
+                const slideWidth = items[0].offsetWidth;
+                track.scrollTo({
+                    left: index * slideWidth,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // 更新指示点
+            document.querySelectorAll('.mini-dot').forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // 初始化设计方案轮播的滑动功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为所有 scheme-track 添加滑动监听
+            const schemeTracks = document.querySelectorAll('.scheme-track');
+            schemeTracks.forEach(track => {
+                let schemeStartX = 0;
+                let schemeIsDragging = false;
+                let currentSchemeIndex = 0;
+
+                track.addEventListener('touchstart', (e) => {
+                    schemeStartX = e.touches[0].clientX;
+                    schemeIsDragging = true;
+                });
+
+                track.addEventListener('touchend', (e) => {
+                    if (!schemeIsDragging) return;
+                    const endX = e.changedTouches[0].clientX;
+                    const diffX = schemeStartX - endX;
+                    const slidesCount = track.querySelectorAll('.scheme-slide').length;
+                    
+                    if (Math.abs(diffX) > 50) {
+                        if (diffX > 0 && currentSchemeIndex < slidesCount - 1) {
+                            currentSchemeIndex++;
+                        } else if (diffX < 0 && currentSchemeIndex > 0) {
+                            currentSchemeIndex--;
+                        }
+                        const indicatorId = track.parentElement.querySelector('.scheme-indicators')?.id;
+                        goToScheme(currentSchemeIndex, track.id, indicatorId);
+                    }
+                    schemeIsDragging = false;
+                });
+
+                // 鼠标拖拽
+                track.addEventListener('mousedown', (e) => {
+                    schemeStartX = e.clientX;
+                    schemeIsDragging = true;
+                    track.style.cursor = 'grabbing';
+                });
+
+                track.addEventListener('mouseup', (e) => {
+                    if (!schemeIsDragging) return;
+                    const endX = e.clientX;
+                    const diffX = schemeStartX - endX;
+                    const slidesCount = track.querySelectorAll('.scheme-slide').length;
+                    
+                    if (Math.abs(diffX) > 50) {
+                        if (diffX > 0 && currentSchemeIndex < slidesCount - 1) {
+                            currentSchemeIndex++;
+                        } else if (diffX < 0 && currentSchemeIndex > 0) {
+                            currentSchemeIndex--;
+                        }
+                        const indicatorId = track.parentElement.querySelector('.scheme-indicators')?.id;
+                        goToScheme(currentSchemeIndex, track.id, indicatorId);
+                    }
+                    schemeIsDragging = false;
+                    track.style.cursor = 'grab';
+                });
+
+                track.addEventListener('mouseleave', () => {
+                    schemeIsDragging = false;
+                    track.style.cursor = 'grab';
+                });
+
+                track.style.cursor = 'grab';
+            });
+
+            // 小型户型轮播滑动监听
+            const miniTrack = document.getElementById('miniCarouselTrack');
+            if (miniTrack) {
+                miniTrack.addEventListener('scroll', () => {
+                    const items = miniTrack.querySelectorAll('.mini-floorplan-item');
+                    const slideWidth = items[0].offsetWidth;
+                    const newIndex = Math.round(miniTrack.scrollLeft / slideWidth);
+                    if (newIndex !== miniSlideIndex) {
+                        miniSlideIndex = newIndex;
+                        document.querySelectorAll('.mini-dot').forEach((dot, i) => {
+                            if (i === miniSlideIndex) {
+                                dot.classList.add('active');
+                            } else {
+                                dot.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // ========== 意向户型轮播滑动监听 ==========
+            const intentTrack = document.getElementById('intentCarouselTrack');
+            if (intentTrack) {
+                let intentStartX = 0;
+                let intentIsDragging = false;
+
+                intentTrack.addEventListener('touchstart', (e) => {
+                    intentStartX = e.touches[0].clientX;
+                    intentIsDragging = true;
+                });
+
+                intentTrack.addEventListener('touchend', (e) => {
+                    if (!intentIsDragging) return;
+                    const endX = e.changedTouches[0].clientX;
+                    const diffX = intentStartX - endX;
+                    
+                    if (Math.abs(diffX) > 50) {
+                        if (diffX > 0 && intentSlideIndex < 2) {
+                            goToIntentSlide(intentSlideIndex + 1);
+                        } else if (diffX < 0 && intentSlideIndex > 0) {
+                            goToIntentSlide(intentSlideIndex - 1);
+                        }
+                    }
+                    intentIsDragging = false;
+                });
+
+                // 鼠标拖拽支持
+                intentTrack.addEventListener('mousedown', (e) => {
+                    intentStartX = e.clientX;
+                    intentIsDragging = true;
+                    intentTrack.style.cursor = 'grabbing';
+                });
+
+                intentTrack.addEventListener('mouseup', (e) => {
+                    if (!intentIsDragging) return;
+                    const diffX = intentStartX - e.clientX;
+                    
+                    if (Math.abs(diffX) > 50) {
+                        if (diffX > 0 && intentSlideIndex < 2) {
+                            goToIntentSlide(intentSlideIndex + 1);
+                        } else if (diffX < 0 && intentSlideIndex > 0) {
+                            goToIntentSlide(intentSlideIndex - 1);
+                        }
+                    }
+                    intentIsDragging = false;
+                    intentTrack.style.cursor = 'grab';
+                });
+
+                intentTrack.addEventListener('mouseleave', () => {
+                    intentIsDragging = false;
+                    intentTrack.style.cursor = 'grab';
+                });
+
+                intentTrack.style.cursor = 'grab';
+            }
+        });
+
+        // ========== 弹窗提示功能 ==========
+        function showToast() {
+            const toast = document.getElementById('toastOverlay');
+            toast.classList.add('show');
+            
+            // 4秒后自动消失
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ========== 加载弹窗功能 ==========
+        function showLoadingAndNavigate(targetPage) {
+            const toast = document.getElementById('loadingToast');
+            toast.classList.add('show');
+            
+            // 2秒后关闭弹窗并跳转
+            setTimeout(() => {
+                toast.classList.remove('show');
+                showPage(targetPage);
+            }, 2000);
+        }
+
+        // ========== 微信分享功能 ==========
+        function shareToWechat() {
+            // 检测是否在微信小程序环境中
+            if (typeof wx !== 'undefined' && wx.miniProgram) {
+                // 微信小程序环境：触发分享
+                wx.miniProgram.postMessage({
+                    data: {
+                        title: '我的户型设计方案',
+                        path: '/pages/design/index',
+                        imageUrl: ''
+                    }
+                });
+                // 提示用户点击右上角分享
+                const toast = document.getElementById('shareToast');
+                toast.querySelector('.toast-message').textContent = '请点击右上角「...」分享给好友';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            } else {
+                // 非小程序环境：显示提示
+                const toast = document.getElementById('shareToast');
+                toast.querySelector('.toast-message').textContent = '正在唤起微信分享...';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+        }
+    </script>
+
+</body>
+</html>
